@@ -86,7 +86,7 @@ export default function MiningConfigurator() {
   const step2Text = `rocm-smi --setperflevel manual --autorespond y\nrocm-smi --setextremum min sclk ${minSclk} --autorespond y\nrocm-smi --setextremum max sclk ${maxSclk} --autorespond y`;
   const step3Text = `cd /root\ncurl -L -o alpha-miner-amd https://github.com/AlphaMine-Tech/alpha-miner/releases/download/amd-v1.0.0/alpha-miner-amd\necho "4d240e0cecc133ee4c19d615d162ca589b1e653e0d23cf50d67922e1a1c70ef6  alpha-miner-amd" | sha256sum -c\nchmod +x alpha-miner-amd`;
   const step4Text = `#!/bin/bash\nrocm-smi --setextremum max sclk ${maxSclk} --autorespond y\nrocm-smi --setextremum min sclk ${minSclk} --autorespond y\nrocm-smi --setperflevel manual --autorespond y\necho "GPU limit ${gpuLimit}% applied. Starting miner..."\n/root/alpha-miner-amd \\\n  --pool ${poolAddress} \\\n  --address ${walletDisp} \\\n  --worker ${workerName} \\\n  --password "${password}"`;
-  const step5Text = `screen -dmS mining bash /root/start-mining.sh`;
+  const step5Text = `screen -dmS cupangs bash /root/start-mining.sh`;
 
   // Generate Segmented Gauge Bars (15 segments total)
   const segments = Array.from({ length: 15 }, (_, i) => {
@@ -722,7 +722,7 @@ export default function MiningConfigurator() {
                 <span className="px-2 py-0.5 rounded text-[9px] font-bold font-mono bg-zinc-900 text-zinc-550 border border-zinc-850">Jalankan</span>
               </div>
               <CardDescription className="text-xs text-zinc-400 pr-12">
-                Aktifkan sesi penambangan latar belakang di dalam wadah screen bernama <code className="text-zinc-300 font-mono">mining</code> agar eksekusi script terus berjalan secara independen.
+                Aktifkan sesi penambangan latar belakang di dalam wadah screen bernama <code className="text-zinc-300 font-mono">cupangs</code> agar eksekusi script terus berjalan secara independen.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -756,10 +756,10 @@ export default function MiningConfigurator() {
                 <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Atau manual:</span>
                 <div className="relative group/code">
                   <pre className="bg-zinc-900/60 border border-zinc-900 rounded-lg p-3 text-[11px] font-mono text-zinc-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
-                    {`screen -S mining\n./alpha-miner-amd --pool ${poolAddress} --address ${isWalletValid ? walletAddress : '<MASUKKAN_WALLET_PRL_DI_KIRI>'} --worker ${workerName} --password "${password}"\n# Tekan Ctrl+A lalu D untuk detach`}
+                    {`screen -S cupangs\n./alpha-miner-amd --pool ${poolAddress} --address ${isWalletValid ? walletAddress : '<MASUKKAN_WALLET_PRL_DI_KIRI>'} --worker ${workerName} --password "${password}"\n# Tekan Ctrl+A lalu D untuk detach`}
                   </pre>
                   <Button 
-                    onClick={() => handleCopy(`screen -S mining\n./alpha-miner-amd --pool ${poolAddress} --address ${isWalletValid ? walletAddress : '<MASUKKAN_WALLET_PRL_DI_KIRI>'} --worker ${workerName} --password "${password}"\n# Tekan Ctrl+A lalu D untuk detach`, 'step5_manual')}
+                    onClick={() => handleCopy(`screen -S cupangs\n./alpha-miner-amd --pool ${poolAddress} --address ${isWalletValid ? walletAddress : '<MASUKKAN_WALLET_PRL_DI_KIRI>'} --worker ${workerName} --password "${password}"\n# Tekan Ctrl+A lalu D untuk detach`, 'step5_manual')}
                     size="sm"
                     className="absolute right-2 top-2 h-7 w-7 bg-zinc-900 border border-zinc-850 hover:bg-zinc-955 text-zinc-400 rounded-md transition-colors"
                   >
@@ -777,7 +777,7 @@ export default function MiningConfigurator() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
                   <div className="bg-zinc-950/60 p-2.5 rounded-lg border border-zinc-900/50 flex flex-col justify-between">
                     <span className="text-[10px] font-bold text-zinc-500 uppercase">Mengecek Log Miner</span>
-                    <span className="mt-1.5 text-[11px] font-semibold text-zinc-300 font-mono bg-zinc-900 px-2 py-1 rounded inline-block w-fit">screen -r mining</span>
+                    <span className="mt-1.5 text-[11px] font-semibold text-zinc-300 font-mono bg-zinc-900 px-2 py-1 rounded inline-block w-fit">screen -r cupangs</span>
                   </div>
                   
                   <div className="bg-zinc-950/60 p-2.5 rounded-lg border border-zinc-900/50 flex flex-col justify-between">
