@@ -1,0 +1,248 @@
+---
+import "../styles/global.css";
+import MiningConfigurator from "../components/MiningConfigurator";
+import { Sparkles } from "lucide-react";
+---
+
+<!doctype html>
+<html lang="id" class="dark">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<!-- Google Fonts for High-Tech Aesthetic -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;550;700;800;900&family=Space+Grotesk:wght@400;500;750&display=swap"
+			rel="stylesheet"
+		/>
+		
+		<!-- SEO Meta Tags -->
+		<title>AMD Radeon Mining Pearl By sugaB</title>
+		<meta
+			name="description"
+			content="Kalkulator limit GPU AMD (ROCm-SMI) interaktif dan generator script startup otomatis untuk Alpha Miner. Optimalkan efisiensi hashrate dan konsumsi daya rig mining Anda."
+		/>
+		<meta
+			name="keywords"
+			content="AMD Mining, ROCm-SMI, GPU Limiter, Alpha Miner, Screen Mining, Start Mining Script, PRL Mining"
+		/>
+
+		<style>
+			/* Custom Cyber Keyframe Animations */
+			@keyframes pulseGlow {
+				0%, 100% { opacity: 0.45; transform: scale(1) translate(0px, 0px); }
+				50% { opacity: 0.75; transform: scale(1.12) translate(25px, -20px); }
+			}
+			@keyframes scanline {
+				0% { transform: translateY(-10px); }
+				100% { transform: translateY(100vh); }
+			}
+			@keyframes slideUp {
+				from { opacity: 0; transform: translateY(24px); filter: blur(5px); }
+				to { opacity: 1; transform: translateY(0); filter: blur(0); }
+			}
+			@keyframes headerGlow {
+				0%, 100% { border-color: rgba(63, 63, 70, 0.4); box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+				50% { border-color: rgba(220, 38, 38, 0.25); box-shadow: 0 4px 30px rgba(220, 38, 38, 0.05); }
+			}
+			
+			.animate-pulse-glow-1 {
+				animation: pulseGlow 14s infinite ease-in-out;
+			}
+			.animate-pulse-glow-2 {
+				animation: pulseGlow 18s infinite ease-in-out;
+			}
+			.animate-slide-up {
+				animation: slideUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+			}
+			.animate-header-glow {
+				animation: headerGlow 8s infinite ease-in-out;
+			}
+			.scanline {
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 2px;
+				background: linear-gradient(to right, transparent, rgba(239, 68, 68, 0.15), transparent);
+				animation: scanline 8s infinite linear;
+				pointer-events: none;
+				z-index: 50;
+			}
+			
+			/* Override heading fonts for a futuristic feel */
+			h1,
+			h2,
+			h3,
+			h4,
+			h5,
+			h6 {
+				font-family: "Space Grotesk", "Outfit", sans-serif;
+			}
+			body {
+				font-family: "Outfit", sans-serif;
+			}
+		</style>
+	</head>
+	<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col selection:bg-red-600/30 selection:text-red-200 overflow-x-hidden relative">
+		
+		<!-- Interactive Cyber Scanline -->
+		<div class="scanline"></div>
+
+		<!-- Deep Cyber Background Glows -->
+		<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+			{/* Top left deep crimson glow */}
+			<div
+				class="absolute top-[-300px] left-[-200px] w-[600px] h-[600px] rounded-full bg-red-950/15 blur-[125px] animate-pulse-glow-1"
+			>
+			</div>
+			{/* Center-right amber glow for mining heat */}
+			<div
+				class="absolute top-[30%] right-[-100px] w-[500px] h-[500px] rounded-full bg-orange-950/10 blur-[130px] animate-pulse-glow-2"
+			>
+			</div>
+			{/* Bottom left purple/gray metallic glow */}
+			<div
+				class="absolute bottom-[-200px] left-[10%] w-[600px] h-[600px] rounded-full bg-zinc-900/30 blur-[150px]"
+			>
+			</div>
+
+			{/* Cyber grid pattern overlay */}
+			<div
+				class="absolute inset-0 bg-[linear-gradient(to_right,#80808007_1px,transparent_1px),linear-gradient(to_bottom,#80808007_1px,transparent_1px)] bg-[size:30px_30px] [mask-image:radial-gradient(ellipse_80%_60%_at_50%_10%,#000_80%,transparent_100%)]"
+			>
+			</div>
+		</div>
+
+		<!-- Premium Cybernetic Header -->
+		<header
+			class="relative z-10 border-b border-zinc-900/80 bg-zinc-950/70 backdrop-blur-md sticky top-0 animate-header-glow"
+		>
+			<div
+				class="max-w-7xl mx-auto px-4 py-4.5 flex flex-col sm:flex-row justify-between items-center gap-4"
+			>
+				{/* Logo Section */}
+				<div class="flex items-center gap-4">
+					<div
+						class="relative flex items-center justify-center h-11 w-11 rounded-xl bg-red-600 shadow-[0_0_20px_rgba(220,38,38,0.5)] border border-red-500/30 shrink-0"
+					>
+						<svg
+							class="h-6 w-6 text-zinc-100"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="3"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+						</svg>
+						<div class="absolute -inset-0.5 rounded-xl bg-red-600 blur-[6px] opacity-50"></div>
+					</div>
+					<div>
+						<div class="flex items-center gap-2">
+							<span
+								class="text-[9px] font-black text-red-400 bg-red-950/60 border border-red-500/20 px-1.5 py-0.5 rounded-md tracking-wider uppercase"
+								>AMD ROCm Driver</span
+							>
+							<span
+								className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_#10b981]"
+							></span>
+							<span class="text-[9px] font-bold text-zinc-500 tracking-wider">ONLINE</span>
+						</div>
+						<h1 class="text-lg font-black tracking-widest text-zinc-100 uppercase mt-0.5 flex flex-wrap items-center gap-x-2">
+							<span>AMD</span>
+							<span class="text-red-500 font-extrabold">Radeon</span>
+							<span class="text-zinc-100 font-light">Mining Pearl</span>
+							<span class="text-[9px] font-black text-red-500 bg-red-950/60 border border-red-500/20 px-2 py-0.5 rounded-md tracking-widest uppercase shadow-[0_0_10px_rgba(239,68,68,0.15)] animate-pulse">By sugaB</span>
+						</h1>
+					</div>
+				</div>
+
+				{/* Telemetry quick status */}
+				<div class="flex items-center gap-3">
+					<div
+						class="flex items-center gap-2 bg-zinc-900/60 border border-zinc-850 px-4 py-2 rounded-xl text-zinc-400 text-xs font-semibold shadow-inner"
+					>
+						<span
+							class="text-zinc-500 uppercase text-[9px] tracking-wider font-extrabold"
+							>Server Target</span
+						>
+						<span class="text-zinc-200 font-mono text-[11px]"
+							>Linux Ubuntu/Debian</span
+						>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<!-- Main content with smooth load animation -->
+		<main class="relative z-10 flex-grow py-8 animate-slide-up">
+			<div class="max-w-7xl mx-auto px-4 text-center mb-8">
+				{/* Glowing main badge */}
+				<div
+					class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-950/20 border border-red-500/20 text-red-400 text-xs font-bold uppercase tracking-wider mb-4"
+				>
+					<Sparkles class="h-3.5 w-3.5 text-red-400 animate-pulse" />
+					<span>Interactive Command Generator</span>
+				</div>
+
+				<h2 class="text-4xl sm:text-5xl font-black tracking-tight text-zinc-100 uppercase">
+					AMD GPU Command Optimizer
+				</h2>
+				<p class="max-w-3xl mx-auto text-zinc-400 text-sm mt-3 leading-relaxed font-medium">
+					Konfigurasi daya, hashrate, dan suhu GPU penambang AMD Anda
+					secara instan. Geser limit persentase untuk mengubah batas
+					atas frekuensi SCLK secara visual, lalu copy perintah ke rig server Anda.
+				</p>
+			</div>
+
+			{/* Interactive configurator */}
+			<MiningConfigurator client:load />
+		</main>
+
+		<!-- Footer Section -->
+		<footer
+			class="relative z-10 border-t border-zinc-900 bg-zinc-950/80 backdrop-blur-md py-8 mt-16"
+		>
+			<div
+				class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-zinc-500 font-medium"
+			>
+				<div>
+					<p class="text-zinc-400 font-bold">
+						&copy; {new Date().getFullYear()} AMD Radeon Mining Pearl By sugaB.
+						Hak Cipta Dilindungi.
+					</p>
+					<p class="mt-1 text-[11px] text-zinc-600">
+						Dibuat khusus untuk pengoptimalan GPU AMD berbasis
+						ROCm-SMI &amp; Alpha Miner.
+					</p>
+				</div>
+				<div class="flex items-center gap-4">
+					<a
+						href="https://github.com/AlphaMine-Tech/alpha-miner"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="hover:text-red-500 transition-colors flex items-center gap-1.5 font-bold"
+					>
+						<span>Alpha Miner Releases</span>
+						<svg
+							class="h-3.5 w-3.5"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							><path
+								d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"
+							></path></svg
+						>
+					</a>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>
